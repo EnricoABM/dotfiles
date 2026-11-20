@@ -2,17 +2,21 @@
 # TERMINAL E LANÇADOR
 # =============================================
 
-# Terminal emulator
-super + t
-    kitty
+# Visual Studio Code — Workspace 1
+super + c
+    bspc desktop -f '^1' && code
 
-# Browser
+# Browser — Workspace 2
 super + b
-    firefox
+    bspc desktop -f '^2' && firefox
 
-# Files
+# Terminal — Workspace 3
+super + t
+    bspc desktop -f '^3' && kitty
+
+# Files — Workspace 4
 super + e
-    rofi -show filebrowser -theme ~/.config/rofi/launchers/type-7/style-8
+    bspc desktop -f '^4' && nemo "$HOME"
 
 # Program launcher
 super + space
@@ -34,17 +38,65 @@ alt + shift + x
 super + q
     bspc node -c
 
+# Focar / trocar janelas pela direção
+super + {_,shift + }{h,j,k,l}
+    bspc node -{f,s} {west,south,north,east}
+
+# Percorrer / reordenar janelas no workspace atual
+super + {_,shift + }bracket{left,right}
+    bspc node -{f,s} {prev,next}.local
+
+# Focar monitor anterior / seguinte
+super + {comma,period}
+    bspc monitor -f {prev,next}
+
+# Enviar a janela para outro monitor
+super + shift + {comma,period}
+    bspc node -m {prev,next} --follow
+
+# Redimensionar a janela na direção escolhida
+super + alt + {h,j,k,l}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0} || bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# Alternar janela entre flutuante e lado a lado
+super + s
+    bspc node -t '~floating'
+
+# Alternar layout do workspace entre mosaico e monocle
+super + m
+    bspc desktop -l next
+
+# Pré-selecionar a direção da próxima janela
+super + ctrl + {h,j,k,l}
+    bspc node -p {west,south,north,east}
+
+# Cancelar a pré-seleção
+super + ctrl + x
+    bspc node -p cancel
+
 # Alternar Fullscreen
 super + f
     bspc node -t '~fullscreen'
 
-# Reiniciar BSPWM 
+# Recarregar BSPWM, atalhos e notificações
 super + shift + r
-    bspc wm -r
+    bspc wm -r; pkill -USR1 -x sxhkd; dunstctl reload; pkill -x picom; picom --config "$HOME/.config/picom/picom.conf" &
 
 # Sair do BSPWM
 super + alt + r
-    bspc quit
+    ~/.config/rofi/powermenu/type-6/powermenu.sh
+
+# Histórico de notificações
+super + n
+    dunstctl history-pop
+
+# Fechar todas as notificações
+super + shift + n
+    dunstctl close-all
+
+# Alternar perfil de energia
+super + alt + p
+    current=$(/usr/bin/python3 /usr/bin/powerprofilesctl get); case "$current" in power-saver) next=balanced; label=Balanceado ;; balanced) next=performance; label=Desempenho ;; *) next=power-saver; label=Economia ;; esac; /usr/bin/python3 /usr/bin/powerprofilesctl set "$next" && notify-send -h string:x-canonical-private-synchronous:power-profile "Perfil de energia" "$label"
 
 # =============================================
 # WORKSPACES
@@ -64,19 +116,19 @@ super + shift + {1-9,0}
 
 # Aumentar Volume (Limite em 100%)
 XF86AudioRaiseVolume
-    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+ && notify-send -h string:x-canonical-private-synchronous:audio "Volume" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 
 # Diminuir Volume
 XF86AudioLowerVolume
-    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && notify-send -h string:x-canonical-private-synchronous:audio "Volume" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 
 # Mute/Unmute
 XF86AudioMute
-    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && notify-send -h string:x-canonical-private-synchronous:audio "Áudio" "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 
 # Mute/Unmute do Microfone
 XF86AudioMicMute
-    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && notify-send -h string:x-canonical-private-synchronous:microphone "Microfone" "$(wpctl get-volume @DEFAULT_AUDIO_SOURCE@)"
 
 # =============================================
 # CONTROLE DE BRILHO (via brightnessctl)
@@ -84,11 +136,11 @@ XF86AudioMicMute
 
 # Aumentar brilho
 XF86MonBrightnessUp
-    brightnessctl set +10%
+    brightnessctl set +5% && notify-send -h string:x-canonical-private-synchronous:brightness "Brilho" "$(brightnessctl -m | cut -d, -f4)"
 
 # Diminuir brilho
 XF86MonBrightnessDown
-    brightnessctl set 10%-
+    brightnessctl set 5%- && notify-send -h string:x-canonical-private-synchronous:brightness "Brilho" "$(brightnessctl -m | cut -d, -f4)"
 
 # =============================================
 # CAPTURA DE TELA (PRINT)
@@ -102,6 +154,6 @@ Print
 shift + Print
     scrot -s '/tmp/%Y-%m-%d-%H%M%S-screenshot.png' -e 'xclip -selection clipboard -target image/png -i $f && rm $f'
 
-# Print de toda a tela -> Salva em ~/Imagens
+# Print de toda a tela -> Salva em ~/Pictures/Screenshots
 super + Print
-    scrot '%Y-%m-%d-%H%M%S-screenshot.png' -e 'mv $f ~/Imagens/'
+    mkdir -p "$HOME/Pictures/Screenshots" && scrot "$HOME/Pictures/Screenshots/%Y-%m-%d-%H%M%S-screenshot.png"

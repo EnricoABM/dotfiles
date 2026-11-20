@@ -3,8 +3,12 @@
 # Encerra qualquer instância anterior da Polybar
 polybar-msg cmd quit 2>/dev/null || killall -q polybar
 
-# Aguarda até que os processos sejam encerrados
-while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
+# Aguarda por até cinco segundos para evitar travar a inicialização
+attempt=0
+while pgrep -u "$UID" -x polybar >/dev/null && [ "$attempt" -lt 10 ]; do
+  sleep 0.5
+  attempt=$((attempt + 1))
+done
 
 # Detecta os monitores e lança uma barra para cada um
 if type "xrandr" > /dev/null; then
