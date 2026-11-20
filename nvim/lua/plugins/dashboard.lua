@@ -6,11 +6,10 @@ return {
         local alpha = require("alpha")
         local dashboard = require("alpha.themes.dashboard")
 
-        -- Cores Gruvbox para os elementos da Dashboard
-        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = "#fe8019", bold = true }) -- Laranja Gruvbox
-        vim.api.nvim_set_hl(0, "AlphaButtons", { fg = "#ebdbb2" })             -- Texto claro
-        vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = "#fabd2f", bold = true })-- Amarelo Gruvbox
-        vim.api.nvim_set_hl(0, "AlphaFooter", { fg = "#928374", italic = true })-- Cinza Gruvbox
+        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = "#FF007A", bold = true })
+        vim.api.nvim_set_hl(0, "AlphaButtons", { fg = "#E8E8F0" })
+        vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = "#00FFB3", bold = true })
+        vim.api.nvim_set_hl(0, "AlphaFooter", { fg = "#A700FF", italic = true })
 
         dashboard.section.header.val = {
             " ███╗   ██╗██║  ██║██║██╗     ██╗",

@@ -1,9 +1,9 @@
-yay/
-vlc/
-btop/
-systemd/
-session/
-picom/
+# Dados locais, caches e sessões de aplicativos
+obsidian/
+teams-for-linux/
+Signal AppImage/
+JetBrains/
+Android Open Source Project/
 Bitwarden/
 Code/
 FreeCAD/
@@ -13,10 +13,8 @@ blender/
 dconf/
 discord/
 draw.io/
-dunst/
 go/
-grup/
-gtk-3.0/
+gtk-3.0/bookmarks
 ibus/
 inkscape/
 kicad/
@@ -24,14 +22,24 @@ menus/
 mozilla/
 nautilus/
 onlyoffice/
-picom/
 pulse/
+session/
+vlc/
+yay/
+
+# Arquivos gerados, temporários e backups
+*.bak
+*.log
+*.tar.gz
+*.asar
+nvim.bak/
+nvim/.env
+
+# Estado local de ferramentas e do desktop
 .gsd-keyboard.settings-ported
 QtProject.conf
-dolphinrc
 kritadisplayrc
 kritarc
-mimeapps.list
 pavucontrol.ini
 trashrc
 user-dirs.dirs

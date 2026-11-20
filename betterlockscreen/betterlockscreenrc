@@ -61,8 +61,8 @@ lockargs=(
   --time-font="JetBrainsMono Nerd Font"
   --time-size=128
   --time-color="00ffb3ff"
-  --time-pos="x+600:y+h/2"
-  --time-align=2
+  --time-pos="x+w/2:y+h/2"
+  --time-align=0
 
   --indicator
   --ring-width=4

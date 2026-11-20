@@ -1,0 +1,20 @@
+@define-color theme_bg_color #1B1B2A;
+@define-color theme_fg_color #E8E8F0;
+@define-color theme_base_color #11111B;
+@define-color theme_text_color #E8E8F0;
+@define-color theme_selected_bg_color #FF007A;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color accent_bg_color #FF007A;
+@define-color accent_color #00FFB3;
+
+* {
+  border-radius: 0;
+  box-shadow: none;
+  -gtk-outline-radius: 0;
+}
+
+selection,
+*:selected {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}

@@ -1,44 +1,50 @@
 return {
-	"nvim-treesitter/nvim-treesitter",
-	build = ":TSUpdate",
-	config = function()
-		local configs = require("nvim-treesitter")
-
-		configs.setup({
-			ensure_install = {
-        "tsx",
-        "typescript",
-				"lua",
-				"javascript",
-        "json",
-				"python",
-				"java",
-				"kotlin",
-				"html",
-				"css",
-        "dockerfile"
-			},
-			auto_install = true,
-			highlight = { enable = true },
-			indent = { enable = true },
-      autotag = { enable = true }
-		})
-
-		configs.install({
-			"lua",
-			"javascript",
-			"python",
-			"java",
-			"kotlin",
-      "markdown",
-      "latex",
-      "yaml",
-			"html",
-			"css",
+  "nvim-treesitter/nvim-treesitter",
+  lazy = false,
+  build = ":TSUpdate",
+  config = function()
+    local parsers = {
+      "bash",
+      "css",
+      "dockerfile",
+      "html",
+      "java",
+      "javascript",
       "json",
+      "json5",
+      "lua",
+      "markdown",
+      "markdown_inline",
+      "python",
       "tsx",
       "typescript",
-      "dockerfile"
-		})
-	end,
+      "yaml",
+    }
+
+    require("nvim-treesitter").install(parsers)
+
+    vim.api.nvim_create_autocmd("FileType", {
+      group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+      pattern = {
+        "bash",
+        "css",
+        "dockerfile",
+        "html",
+        "java",
+        "javascript",
+        "javascriptreact",
+        "json",
+        "jsonc",
+        "lua",
+        "markdown",
+        "python",
+        "typescript",
+        "typescriptreact",
+        "yaml",
+      },
+      callback = function()
+        pcall(vim.treesitter.start)
+      end,
+    })
+  end,
 }

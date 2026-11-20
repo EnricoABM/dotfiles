@@ -1,0 +1,73 @@
+[General]
+ColorScheme=CyberNoir
+Name=Cyber Noir
+fixed=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+font=JetBrainsMono Nerd Font Propo,10,-1,5,50,0,0,0,0,0
+menuFont=JetBrainsMono Nerd Font Propo,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=JetBrainsMono Nerd Font Propo,9,-1,5,50,0,0,0,0,0
+toolBarFont=JetBrainsMono Nerd Font Propo,10,-1,5,50,0,0,0,0,0
+
+[KDE]
+contrast=4
+widgetStyle=Fusion
+
+[Icons]
+Theme=breeze-dark
+
+[Colors:Button]
+BackgroundNormal=37,37,58
+BackgroundAlternate=27,27,42
+ForegroundNormal=232,232,240
+ForegroundInactive=91,91,112
+ForegroundActive=0,255,179
+ForegroundLink=0,229,255
+ForegroundVisited=167,0,255
+ForegroundNegative=255,0,122
+ForegroundNeutral=255,234,0
+ForegroundPositive=0,255,179
+DecorationFocus=255,0,122
+DecorationHover=167,0,255
+
+[Colors:Selection]
+BackgroundNormal=255,0,122
+BackgroundAlternate=167,0,255
+ForegroundNormal=255,255,255
+ForegroundInactive=232,232,240
+ForegroundActive=255,255,255
+DecorationFocus=0,255,179
+DecorationHover=255,234,0
+
+[Colors:View]
+BackgroundNormal=17,17,27
+BackgroundAlternate=27,27,42
+ForegroundNormal=232,232,240
+ForegroundInactive=91,91,112
+ForegroundActive=0,255,179
+ForegroundLink=0,229,255
+ForegroundVisited=209,109,255
+ForegroundNegative=255,77,109
+ForegroundNeutral=255,234,0
+ForegroundPositive=0,255,179
+DecorationFocus=255,0,122
+DecorationHover=167,0,255
+
+[Colors:Window]
+BackgroundNormal=27,27,42
+BackgroundAlternate=37,37,58
+ForegroundNormal=232,232,240
+ForegroundInactive=91,91,112
+ForegroundActive=0,255,179
+ForegroundLink=0,229,255
+ForegroundVisited=209,109,255
+ForegroundNegative=255,77,109
+ForegroundNeutral=255,234,0
+ForegroundPositive=0,255,179
+DecorationFocus=255,0,122
+DecorationHover=167,0,255
+
+[Colors:Tooltip]
+BackgroundNormal=37,37,58
+ForegroundNormal=232,232,240
+
+[Toolbar style]
+ToolButtonStyle=IconOnly

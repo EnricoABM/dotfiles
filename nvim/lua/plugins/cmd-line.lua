@@ -18,7 +18,7 @@ return {
                 width = "50%",
             },
             border = {
-                style = "rounded",
+                style = "single",
                 text = {
                     top = " [ Command Line ] ",
                     top_align = "center",

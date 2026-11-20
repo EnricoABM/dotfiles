@@ -8,19 +8,25 @@ return {
 	},
 	config = function()
 		require("neo-tree").setup({
+			close_if_last_window = true,
+			enable_git_status = true,
+			enable_diagnostics = true,
+			window = {
+				width = 34,
+				mappings = {
+					["<space>"] = "none",
+				},
+			},
 			filesystem = {
+				follow_current_file = { enabled = true },
+				use_libuv_file_watcher = true,
 				filtered_items = {
-					visible = true, 
+					visible = true,
 					hide_dotfiles = false,
-					hide_gitignored = false,
+					hide_gitignored = true,
 				},
 			},
 		})
-		vim.keymap.set("n", "<C-e>", ":Neotree toggle<CR>", { desc = "Alterna a exibição do NeoTree" })
+		vim.keymap.set("n", "<C-e>", "<cmd>Neotree toggle reveal<CR>", { desc = "Alternar explorador de arquivos" })
 	end,
-  opts = {
-    window = {
-      width = 30
-    }
-  }
 }

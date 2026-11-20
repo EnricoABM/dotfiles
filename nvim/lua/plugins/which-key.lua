@@ -8,7 +8,7 @@ return {
 	opts = {
 		preset = "modern", -- Estilo de exibição
 		win = {
-			border = "rounded",
+			border = "single",
 			padding = { 1, 2 },
 			title = true,
 		},
@@ -19,7 +19,10 @@ return {
 
 		-- Agrupamento e rótulos dos seus atalhos existentes
 		wk.add({
-			{ "<leader>f", group = "Telescope / Busca" },
+			{ "<leader>c", group = "Código" },
+			{ "<leader>d", group = "Debug" },
+			{ "<leader>f", group = "Busca" },
+			{ "<leader>j", group = "Java" },
 			{ "<leader>s", group = "Splits" },
 			{ "<leader>b", group = "Buffers" },
 		})
