@@ -34,6 +34,8 @@ yay/
 *.asar
 nvim.bak/
 nvim/.env
+kitty/theme.conf
+kitty/theme.conf.tmp
 
 # Estado local de ferramentas e do desktop
 .gsd-keyboard.settings-ported
@@ -45,3 +47,17 @@ trashrc
 user-dirs.dirs
 user-dirs.locale
 
+unity3d/
+
+# Mongo
+MongoDB Compass/
+
+# Agents
+opencode/
+
+# Caches, credenciais e estado local de aplicativos
+LocalStackDesktop/
+sharescreen/
+echoes-tui/
+lstk/
+htop/htop_history
