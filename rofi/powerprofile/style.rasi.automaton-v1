@@ -1,0 +1,9 @@
+@import "~/.config/rofi/powermenu/type-6/style-1.rasi"
+
+listview {
+    columns: 1;
+}
+
+element-text {
+    font: "JetBrainsMono Nerd Font Propo 32";
+}

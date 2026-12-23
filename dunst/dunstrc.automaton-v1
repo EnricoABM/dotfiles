@@ -1,0 +1,59 @@
+[global]
+    # Fontes e texto
+    font = JetBrainsMono Nerd Font 10
+    markup = full
+    format = "<b>■ %s</b>\n%b"
+    
+    # Posicionamento relativo ao canto superior direito
+    origin = top-right
+    offset = (20, 50)
+    
+    # Ajuste para o novo comportamento de altura (dinâmica)
+    height = (0, 300)
+    width = 340
+    
+    # Outras configurações globais
+    notification_limit = 8
+    sort = yes
+    show_indicators = yes
+    corner_radius = 0
+    progress_bar = true
+    progress_bar_height = 8
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 180
+    progress_bar_max_width = 320
+    highlight = "#4E4B42"
+    icon_position = left
+    max_icon_size = 48
+    separator_height = 2
+    padding = 8
+    horizontal_padding = 8
+    frame_width = 1
+    separator_color = "#A09B87"
+
+    # Interações
+    mouse_left_click = close_current
+    mouse_middle_click = do_action
+    mouse_right_click = close_all
+    
+    # Removendo opções antigas que não existem mais
+    # (bounce_freq foi removido em versões recentes)
+
+[urgency_low]
+    background = "#D1CDB7"
+    foreground = "#4E4B42"
+    frame_color = "#8E8A78"
+    timeout = 4
+
+[urgency_normal]
+    background = "#D1CDB7"
+    foreground = "#4E4B42"
+    frame_color = "#4E4B42"
+    timeout = 7
+
+[urgency_critical]
+    background = "#4E4B42"
+    foreground = "#D1CDB7"
+    frame_color = "#A3473A"
+    highlight = "#D1CDB7"
+    timeout = 0

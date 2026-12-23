@@ -1,147 +1,90 @@
 /**
- *
- * Author : Aditya Shakya (adi1090x)
- * Github : @adi1090x
- * 
- * Rofi Theme File
- * Rofi Version: 1.7.3
+ * Rofi — Energia (tema automaton)
+ * Referência: "Rofi energia.png". Tela cheia esmaecida em papel; faixa central
+ * de 450 px em papel-alto (energia-band.png) com título, dicas e 5 botões
+ * de 212 px. O botão selecionado inverte (tarja/papel-alto).
+ * Versões anteriores: style-1.rasi.neon, style-1.rasi.automaton-v1
  **/
 
-/*****----- Configuration -----*****/
+@import "~/.config/rofi/shared/automaton.rasi"
+
 configuration {
-    show-icons:                 false;
+    show-icons: false;
 }
 
-/*****----- Global Properties -----*****/
-* {
-    font:                        "JetBrains Mono Nerd Font 10";
-    background:                  #1B1B2AF2;
-    background-alt:              #25253AF2;
-    foreground:                  #E8E8F0;
-    selected:                    #FF007A;
-    active:                      #00FFB3;
-    urgent:                      #A700FF;
-}
-
-/*
-USE_BUTTONS=YES
-*/
-
-/*****----- Main Window -----*****/
 window {
-    transparency:                "real";
-    location:                    center;
-    anchor:                      center;
-    fullscreen:                  false;
-    width:                       800px;
-    x-offset:                    0px;
-    y-offset:                    0px;
-
-    padding:                     0px;
-    border:                      2px solid;
-    border-radius:               0px;
-    border-color:                @urgent;
-    cursor:                      "default";
-    background-color:            @background;
+    fullscreen:       true;
+    border:           0px;
+    padding:          0px;
+    background-color: #D1CDB7D9;
 }
 
-/*****----- Main Box -----*****/
 mainbox {
-    background-color:            transparent;
-    orientation:                 horizontal;
-    children:                    [ "imagebox", "listview" ];
+    border:           0px;
+    background-color: transparent;
+    orientation:      vertical;
+    children:         [ "spacer-top", "band", "spacer-bottom" ];
+}
+spacer-top, spacer-bottom { expand: true; }
+
+band {
+    expand:           false;
+    orientation:      horizontal;
+    padding:          99px 120px 0px 120px;
+    background-color: @papel-alto;
+    background-image: url("~/Pictures/Wallpaper/automaton/energia-band.png", width);
+    children:         [ "intro", "listview" ];
 }
 
-/*****----- Imagebox -----*****/
-imagebox {
-    spacing:                     30px;
-    padding:                     30px;
-    background-color:            transparent;
-    background-image:            url("~/.config/rofi/images/a.png", height);
-    children:                    [ "inputbar", "dummy", "message" ];
+intro {
+    expand:      false;
+    width:       564px;
+    orientation: vertical;
+    padding:     20px 0px 0px 0px;
+    children:    [ "textbox-titulo", "textbox-sub", "textbox-atalhos" ];
+}
+textbox-titulo {
+    content:    "Energia";
+    font:       @fonte-titulo-g;
+    text-color: @tinta;
+    expand:     false;
+}
+textbox-sub {
+    content:    "O que fazer com a sessão?";
+    text-color: @tinta;
+    expand:     false;
+    padding:    6px 0px 0px 0px;
+}
+textbox-atalhos {
+    markup:     true;
+    content:    "← → <span color='#4E4B42'>mover</span>     <b>Enter</b> <span color='#4E4B42'>confirmar</span>     <b>Esc</b> <span color='#4E4B42'>voltar</span>";
+    font:       "JetBrainsMono Nerd Font 10.5";
+    text-color: @tinta;
+    expand:     false;
+    padding:    28px 0px 0px 0px;
 }
 
-/*****----- User -----*****/
-userimage {
-    margin:                      0px 0px;
-    border:                      10px;
-    border-radius:               0px;
-    border-color:                @background-alt;
-    background-color:            transparent;
-    background-image:            url("~/.config/rofi/images/a.png", height);
-}
-
-/*****----- Inputbar -----*****/
-inputbar {
-    padding:                     15px;
-    border-radius:               0px;
-    background-color:            @urgent;
-    text-color:                  @foreground;
-    children:                    [ "dummy", "prompt", "dummy"];
-}
-
-dummy {
-    background-color:            transparent;
-}
-
-prompt {
-    background-color:            inherit;
-    text-color:                  inherit;
-}
-
-/*****----- Message -----*****/
-message {
-    enabled:                     true;
-    margin:                      0px;
-    padding:                     15px;
-    border-radius:               0px;
-    background-color:            @active;
-    text-color:                  @background;
-}
-textbox {
-    background-color:            inherit;
-    text-color:                  inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
-}
-
-/*****----- Listview -----*****/
 listview {
-    enabled:                     true;
-    columns:                     2;
-    lines:                       3;
-    cycle:                       true;
-    dynamic:                     true;
-    scrollbar:                   false;
-    layout:                      vertical;
-    reverse:                     false;
-    fixed-height:                true;
-    fixed-columns:               true;
-    
-    spacing:                     30px;
-    margin:                      30px;
-    background-color:            transparent;
-    cursor:                      "default";
+    expand:       true;
+    columns:      5;
+    lines:        1;
+    fixed-height: true;
+    fixed-columns: true;
+    cycle:        true;
+    scrollbar:    false;
+    spacing:      14px;
+    layout:       vertical;
+    flow:         horizontal;
+    margin:       0px 0px 125px 0px;
 }
 
-/*****----- Elements -----*****/
 element {
-    enabled:                     true;
-    padding:                     40px 10px;
-    border-radius:               0px;
-    background-color:            @background-alt;
-    text-color:                  @foreground;
-    cursor:                      pointer;
+    padding:     40px 0px;
+    orientation: vertical;
+    children:    [ "element-text" ];
 }
 element-text {
-    font:                        "feather bold 32";
-    background-color:            transparent;
-    text-color:                  inherit;
-    cursor:                      inherit;
-    vertical-align:              0.5;
-    horizontal-align:            0.5;
-}
-element selected.normal {
-    background-color:            var(selected);
-    text-color:                  var(background);
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+    font:             "JetBrainsMono Nerd Font Propo 36";
 }

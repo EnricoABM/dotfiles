@@ -26,6 +26,14 @@ super + space
 super + Tab
     rofi -show window -theme ~/.config/rofi/launchers/type-7/style-8
 
+# Pomodoro
+super + p
+    /usr/bin/python3 ~/.config/rofi/pomodoro/pomodoro.py menu
+
+# Tarefas
+super + d
+    /usr/bin/python3 ~/.config/rofi/todo/todo.py
+
 # Better Lockscreen
 alt + shift + x
     betterlockscreen -l dim
@@ -54,13 +62,25 @@ super + {comma,period}
 super + shift + {comma,period}
     bspc node -m {prev,next} --follow
 
-# Redimensionar a janela na direção escolhida
+# Expandir a janela movendo uma das bordas para fora
 super + alt + {h,j,k,l}
-    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0} || bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+    bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# Contrair a janela movendo uma das bordas para dentro
+super + alt + shift + {h,j,k,l}
+    bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
+
+# Mover a janela flutuante
+super + {Left,Down,Up,Right}
+    bspc node -v {-20 0,0 20,0 -20,20 0}
 
 # Alternar janela entre flutuante e lado a lado
 super + s
     bspc node -t '~floating'
+
+# Fixar / soltar a janela em todos os workspaces do monitor
+super + shift + s
+    bspc node -g sticky
 
 # Alternar layout do workspace entre mosaico e monocle
 super + m
@@ -96,7 +116,7 @@ super + shift + n
 
 # Alternar perfil de energia
 super + alt + p
-    current=$(/usr/bin/python3 /usr/bin/powerprofilesctl get); case "$current" in power-saver) next=balanced; label=Balanceado ;; balanced) next=performance; label=Desempenho ;; *) next=power-saver; label=Economia ;; esac; /usr/bin/python3 /usr/bin/powerprofilesctl set "$next" && notify-send -h string:x-canonical-private-synchronous:power-profile "Perfil de energia" "$label"
+    ~/.config/rofi/powerprofile/powerprofile.sh
 
 # =============================================
 # WORKSPACES
@@ -141,6 +161,18 @@ XF86MonBrightnessUp
 # Diminuir brilho
 XF86MonBrightnessDown
     brightnessctl set 5%- && notify-send -h string:x-canonical-private-synchronous:brightness "Brilho" "$(brightnessctl -m | cut -d, -f4)"
+
+# =============================================
+# ÁREA DE TRANSFERÊNCIA (greenclip)
+# =============================================
+
+# Histórico da área de transferência
+super + v
+    ~/.config/rofi/clipboard/clipboard.sh
+
+# Limpar histórico da área de transferência
+super + shift + v
+    ~/.config/rofi/clipboard/clipboard.sh clear
 
 # =============================================
 # CAPTURA DE TELA (PRINT)

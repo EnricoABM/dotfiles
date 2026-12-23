@@ -1,0 +1,49 @@
+/**
+ * Rofi — Perfil de energia (tema automaton)
+ * Mesmo padrão da confirmação: título em Jost, mensagem com o perfil atual,
+ * lista de 3 itens de 46 px; o selecionado inverte.
+ **/
+
+@import "~/.config/rofi/shared/automaton.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    location: center;
+    anchor:   center;
+    width:    520px;
+}
+
+mainbox {
+    padding:     26px 42px 42px 42px;
+    orientation: vertical;
+    children:    [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    expand:   false;
+    children: [ "prompt" ];
+}
+prompt {
+    font:       @fonte-titulo;
+    text-color: @tinta;
+}
+
+message {
+    expand:  false;
+    padding: 10px 0px 0px 0px;
+}
+textbox {
+    text-color: @tarja;
+}
+
+listview {
+    expand:       false;
+    columns:      1;
+    lines:        3;
+    fixed-height: true;
+    spacing:      5px;
+    margin:       28px 0px 0px 0px;
+}

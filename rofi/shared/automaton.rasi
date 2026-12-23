@@ -1,0 +1,88 @@
+/**
+ * Tokens do tema automaton (especificação "Fundamentos").
+ * Papel, tinta e uma regra: o item selecionado sempre inverte as cores.
+ * O vermelho (alerta) aparece só quando algo pede ação.
+ *
+ * Moldura padrão: 2 px tarja · 6 px papel-alto · 1 px linha (window + mainbox).
+ * Item de lista: 46 px de altura, 5 px de vão. Cantos retos.
+ */
+* {
+    papel:            #D1CDB7;
+    papel-alto:       #DEDAC8;
+    faixa:            #C4BFA6;
+    grade:            #C9C4AC;
+    linha:            #8E8A78;
+    tarja:            #4E4B42;
+    tinta:            #3A382F;
+    alerta:           #7F3222;
+
+    fonte:            "JetBrainsMono Nerd Font 12.5";
+    fonte-titulo:     "Jost 30";
+    fonte-titulo-g:   "Jost Light 66";
+
+    font:             @fonte;
+    background-color: transparent;
+    text-color:       @tinta;
+    border-color:     @linha;
+    border-radius:    0px;
+    spacing:          0px;
+}
+
+window {
+    border:           2px;
+    border-color:     @tarja;
+    padding:          6px;
+    background-color: @papel-alto;
+    transparency:     "real";
+    cursor:           "default";
+}
+
+mainbox {
+    border:           1px;
+    border-color:     @linha;
+    background-color: @papel-alto;
+}
+
+element {
+    padding:          13px 16px;
+    background-color: @faixa;
+    text-color:       @tinta;
+    cursor:           pointer;
+}
+element normal.normal,
+element alternate.normal { background-color: @faixa;  text-color: @tinta; }
+element normal.active,
+element alternate.active { background-color: @faixa;  text-color: @tinta; }
+element normal.urgent,
+element alternate.urgent { background-color: @alerta; text-color: @papel-alto; }
+element selected.normal,
+element selected.active  { background-color: @tarja;  text-color: @papel-alto; }
+element selected.urgent  { background-color: @alerta; text-color: @papel-alto; }
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+    cursor:           inherit;
+}
+element-icon {
+    background-color: transparent;
+    size:             0px;
+}
+
+entry {
+    text-color:        @tinta;
+    placeholder-color: @tarja;
+    cursor:            text;
+}
+
+textbox {
+    text-color:       @tarja;
+    background-color: transparent;
+}
+
+scrollbar {
+    handle-color:     @tarja;
+    handle-width:     4px;
+    background-color: @faixa;
+}

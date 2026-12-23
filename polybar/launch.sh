@@ -10,11 +10,13 @@ while pgrep -u "$UID" -x polybar >/dev/null && [ "$attempt" -lt 10 ]; do
   attempt=$((attempt + 1))
 done
 
-# Detecta os monitores e lança uma barra para cada um
-if type "xrandr" > /dev/null; then
-  for m in $(polybar -m | cut -d ":" -f 1); do
-    MONITOR=$m polybar --reload superior &
-  done
-else
+# Lança a mesma barra em todos os monitores.
+mapfile -t monitors < <(polybar -m)
+if [ "${#monitors[@]}" -eq 0 ]; then
   polybar --reload superior &
+  exit
 fi
+
+for monitor in "${monitors[@]}"; do
+  MONITOR="${monitor%%:*}" polybar --reload superior &
+done

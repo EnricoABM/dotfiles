@@ -9,58 +9,58 @@ fx_list=(dim blur dimblur pixel dimpixel color)
 dim_level=40
 blur_level=1
 pixel_scale=10,1000
-solid_color=1b1b2a
+solid_color=d1cdb7
 wallpaper_cmd="feh --bg-fill"
 quiet=false
 
 # Login box
-loginbox=1b1b2acc
+loginbox=dedac8ee
 loginshadow=00000000
-locktext="ACESSO RESTRITO"
+locktext="■ ACESSO RESTRITO"
 font="JetBrainsMono Nerd Font"
 
 # Default ring and interior
-ringcolor=ff007aff
-insidecolor=1b1b2aee
-separatorcolor=a700ffff
+ringcolor=3a382fff
+insidecolor=dedac8ee
+separatorcolor=8e8a78ff
 
 # Verification: cyber mint
-ringvercolor=00ffb3ff
-insidevercolor=1b1b2aee
+ringvercolor=7a5518ff
+insidevercolor=dedac8ee
 
 # Incorrect password: neon pink
-ringwrongcolor=ff007aff
-insidewrongcolor=1b1b2aee
+ringwrongcolor=7f3222ff
+insidewrongcolor=dedac8ee
 
 # Clock and text
-timecolor=00ffb3ff
+timecolor=3a382fff
 time_format="%H:%M"
-greetercolor=ffea00ff
-layoutcolor=a700ffff
+greetercolor=3a382fff
+layoutcolor=4e4b42ff
 
 # Keyboard highlights
-keyhlcolor=ffea00ff
-bshlcolor=a700ffff
+keyhlcolor=4e4b42ff
+bshlcolor=7f3222ff
 
 # Status messages
 veriftext=""
-verifcolor=00ffb3ff
+verifcolor=7a5518ff
 wrongtext=""
-wrongcolor=a700ffff
-modifcolor=a700ffff
-bgcolor=1b1b2aff
+wrongcolor=7f3222ff
+modifcolor=4e4b42ff
+bgcolor=d1cdb7ff
 
 # Clock options supported by the local i3lock parser
 lockargs=(
 --clock
   --date-str=""
-  --date-font="JetBrainsMono Nerd Font"
+  --date-font="Jost"
   --date-size=22
-  --date-color="ff007aff"
+  --date-color="4e4b42ff"
 
-  --time-font="JetBrainsMono Nerd Font"
+  --time-font="Jost"
   --time-size=128
-  --time-color="00ffb3ff"
+  --time-color="3a382fff"
   --time-pos="x+w/2:y+h/2"
   --time-align=0
 

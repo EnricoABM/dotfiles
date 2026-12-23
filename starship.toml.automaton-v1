@@ -1,0 +1,90 @@
+# ~/.config/starship.toml — tema "automaton" (especificação Fundamentos)
+# Versão neon anterior: ~/.config/starship.toml.neon
+
+add_newline = false
+palette = "automaton"
+
+# --- ESTRUTURA DO PROMPT ---
+format = """
+$os$username$hostname$git_branch$git_state$git_status$docker_context$python\
+\n$directory\
+\n$character"""
+
+[palettes.automaton]
+ink = "#3A382F"      # tinta
+tarja = "#4E4B42"
+paper = "#DEDAC8"    # papel-alto (texto sobre tarja)
+panel = "#C4BFA6"    # faixa
+dim = "#4E4B42"
+red = "#7F3222"      # alerta
+ochre = "#7A5518"
+
+# --- 1. SISTEMA & USUÁRIO: bloco invertido ---
+[os]
+disabled = false
+style = "bold fg:paper bg:tarja"
+format = "[ ■ $symbol]($style)"
+
+[os.symbols]
+Arch = "ARCH "
+
+[username]
+show_always = true
+style_user = "bold fg:paper bg:tarja"
+style_root = "bold fg:paper bg:red"
+format = "[$user ]($style) "
+
+[hostname]
+ssh_only = true
+style = "bold ink"
+format = "@[$hostname]($style) "
+
+# --- 2. DIRETÓRIO ---
+[directory]
+truncation_length = 10
+style = "bold ink"
+read_only = " [RO]"
+read_only_style = "red"
+format = "[▌ $path]($style)[$read_only]($read_only_style) "
+
+# --- 3. GIT: bloco de painel ---
+[git_branch]
+symbol = "⎇ "
+style = "fg:ink bg:panel"
+format = "[ $symbol$branch ]($style) "
+
+[git_state]
+style = "bold fg:paper bg:ochre"
+format = "[ $state( $progress_current/$progress_total) ]($style) "
+
+[git_status]
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+style = "bold ink"
+conflicted = "="
+ahead = ">"
+behind = "<"
+diverged = "<>"
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "x"
+
+# --- 4. DOCKER ---
+[docker_context]
+symbol = "docker:"
+style = "dim"
+format = "· [$symbol$context]($style) "
+only_with_files = true
+
+# --- 5. PYTHON ---
+[python]
+symbol = "py:"
+style = "dim"
+format = "· [$symbol($version )(\\($virtualenv\\))]($style) "
+
+# --- 6. LINHA INFERIOR ---
+[character]
+success_symbol = "[\\$](bold red) "
+error_symbol = "[✗](bold red) "

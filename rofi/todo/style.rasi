@@ -1,0 +1,62 @@
+@import "../pomodoro/style.rasi"
+
+window {
+    width: 460px;
+}
+
+mainbox {
+    children: [ tabs, inputbar, message, listview ];
+}
+
+tabs {
+    expand: false;
+    orientation: horizontal;
+    children: [ button-pending, button-completed, button-add ];
+    spacing: 6px;
+}
+
+button-pending, button-completed, button-add {
+    padding: 8px;
+    background-color: @faixa;
+    horizontal-align: 0.5;
+    cursor: pointer;
+}
+
+button-pending {
+    content: "Pendentes";
+    action: "kb-custom-1";
+}
+
+button-completed {
+    content: "Concluídas";
+    action: "kb-custom-2";
+}
+
+button-add {
+    content: "Nova tarefa";
+    action: "kb-custom-3";
+    text-color: @tinta;
+}
+
+listview {
+    lines: 5;
+    fixed-height: true;
+    scrollbar: true;
+    scrollbar-width: 4px;
+    cycle: false;
+}
+
+scrollbar {
+    handle-color: @tarja;
+}
+
+/* O prompt aqui é rótulo de busca ("Buscar pendentes"), não título. */
+prompt {
+    font:       "JetBrainsMono Nerd Font Bold 12.5";
+    text-color: @tinta;
+}
+
+button-pending, button-completed, button-add {
+    font:    "JetBrainsMono Nerd Font 11";
+    padding: 10px 4px;
+}

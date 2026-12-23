@@ -1,108 +1,66 @@
 #!/usr/bin/env bash
+# Menu de energia — tema automaton.
+# Referências: "Rofi energia.png" (style-1.rasi) e "Rofi confirmação.png" (confirm.rasi).
+# Versões anteriores: powermenu.sh.automaton-v1 (adi1090x type-6).
 
-## Author : Aditya Shakya (adi1090x)
-## Github : @adi1090x
-#
-## Rofi   : Power Menu
-#
-## Available Styles
-#
-## style-1   style-2   style-3   style-4   style-5
+set -u
 
-# Current Theme
 dir="$HOME/.config/rofi/powermenu/type-6"
-theme='style-1'
 
-# CMDs
-uptime="$(uptime -p | sed -e 's/up //g')"
-host="$(hostname)"
+# Ícones de contorno (Nerd Font): cadeado, lua, saída, recarregar, energia
+icon_lock=$''
+icon_suspend=$''
+icon_logout=$''
+icon_reboot=$''
+icon_shutdown=$'\U000F0425'
 
-# Options
-hibernate=''
-shutdown=''
-reboot=''
-lock=''
-suspend=''
-logout=''
-yes=''
-no=''
-
-# Rofi CMD
-rofi_cmd() {
-	rofi -dmenu \
-		-p " $USER@$host" \
-		-mesg " Uptime: $uptime" \
-		-theme "${dir}/${theme}.rasi"
+entry() {
+	printf "<span font_family='JetBrainsMono Nerd Font Propo' size='46pt'>%s</span>\n<span font_family='JetBrainsMono Nerd Font' size='12pt' rise='-16pt'>%s</span>" "$1" "$2"
 }
 
-# Confirmation CMD
-confirm_cmd() {
-	rofi -theme-str 'window {location: center; anchor: center; fullscreen: false; width: 350px;}' \
-		-theme-str 'mainbox {orientation: vertical; children: [ "message", "listview" ];}' \
-		-theme-str 'listview {columns: 2; lines: 1;}' \
-		-theme-str 'element-text {horizontal-align: 0.5;}' \
-		-theme-str 'textbox {horizontal-align: 0.5;}' \
-		-dmenu \
-		-p 'Confirmar' \
-		-mesg 'Tem certeza?' \
-		-theme "${dir}/${theme}.rasi"
+menu() {
+	{
+		entry "$icon_lock" "Bloquear"; printf '|'
+		entry "$icon_suspend" "Suspender"; printf '|'
+		entry "$icon_logout" "Sair"; printf '|'
+		entry "$icon_reboot" "Reiniciar"; printf '|'
+		entry "$icon_shutdown" "Desligar"
+	} | rofi -dmenu -sep '|' -eh 2 -markup-rows -no-custom -format i \
+		-theme "$dir/style-1.rasi"
 }
 
-# Ask for confirmation
-confirm_exit() {
-	echo -e "$yes\n$no" | confirm_cmd
+# confirm "Título" "Subtítulo" "Ação" → 0 se confirmado
+confirm() {
+	local chosen
+	chosen="$(printf '■  Cancelar\n<b>■  %s</b>' "$3" |
+		rofi -dmenu -markup-rows -no-custom -format i -u 1 -selected-row 0 \
+			-p "$1" -mesg "$2" \
+			-theme "$dir/confirm.rasi")" || return 1
+	[[ "$chosen" == "1" ]]
 }
 
-# Pass variables to rofi dmenu
-run_rofi() {
-	echo -e "$lock\n$suspend\n$logout\n$hibernate\n$reboot\n$shutdown" | rofi_cmd
-}
-
-# Execute Command
-run_cmd() {
-	selected="$(confirm_exit)"
-	if [[ "$selected" == "$yes" ]]; then
-		if [[ $1 == '--shutdown' ]]; then
-			systemctl poweroff
-		elif [[ $1 == '--reboot' ]]; then
-			systemctl reboot
-		elif [[ $1 == '--hibernate' ]]; then
-			systemctl hibernate
-		elif [[ $1 == '--suspend' ]]; then
-			betterlockscreen -l dim &
-			sleep 1
-			systemctl suspend
-		elif [[ $1 == '--logout' ]]; then
-			bspc quit
-		fi
-	else
-		exit 0
+lock() {
+	if command -v betterlockscreen >/dev/null 2>&1; then
+		betterlockscreen -l dim
+	elif command -v i3lock >/dev/null 2>&1; then
+		i3lock -c d1cdb7
 	fi
 }
 
-# Actions
-chosen="$(run_rofi)"
-case ${chosen} in
-    $shutdown)
-		run_cmd --shutdown
-        ;;
-    $reboot)
-		run_cmd --reboot
-        ;;
-    $hibernate)
-		run_cmd --hibernate
-        ;;
-    $lock)
-		if [[ -x '/usr/bin/betterlockscreen' ]]; then
-			betterlockscreen -l
-		elif [[ -x '/usr/bin/i3lock' ]]; then
-			i3lock
-		fi
-        ;;
-    $suspend)
-		run_cmd --suspend
-        ;;
-    $logout)
-		run_cmd --logout
-        ;;
+case "$(menu)" in
+	0) lock ;;
+	1)
+		lock &
+		sleep 1
+		systemctl suspend
+		;;
+	2)
+		confirm "Sair da sessão?" "As janelas abertas serão fechadas." "Sair" && bspc quit
+		;;
+	3)
+		confirm "Reiniciar o computador?" "Os programas abertos serão fechados." "Reiniciar" && systemctl reboot
+		;;
+	4)
+		confirm "Desligar o computador?" "Os programas abertos serão fechados." "Desligar" && systemctl poweroff
+		;;
 esac

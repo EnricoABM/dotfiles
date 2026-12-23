@@ -1,0 +1,100 @@
+# -----------------------------------------------------------------
+#  KITTY CONFIGURATION: Cyber Noir / Art Deco
+# -----------------------------------------------------------------
+
+# --- FONTE ---
+font_family      JetBrains Mono Regular
+bold_font        JetBrains Mono Bold
+italic_font      JetBrains Mono Italic
+bold_italic_font JetBrains Mono Bold Italic
+font_size        12.0
+
+# Desativa ligaduras para economizar processamento e RAM
+disable_ligatures always
+
+# --- PERFORMANCE & MEMÓRIA (Baixo Consumo) ---
+# Limite estrito de linhas no histórico
+scrollback_lines 2000
+
+# Reduz o atraso de input e aumenta a taxa de atualização de forma eficiente
+input_delay 3
+repaint_delay 10
+sync_to_monitor yes
+
+# --- ESTÉTICA ART DECO & LAYOUT ---
+# Bordas finas, limpas e geométricas
+window_border_width 1.5pt
+active_border_color #FF007A
+inactive_border_color #25253A
+window_padding_width 12
+background_opacity 1.0
+
+# Barra de abas minimalista e elegante (Estilo Art Deco)
+tab_bar_style separator
+tab_separator " │ "
+tab_bar_edge top
+tab_bar_margin_height 5.0 0.0
+active_tab_foreground   #1B1B2A
+active_tab_background   #00FFB3
+active_tab_font_style   bold
+inactive_tab_foreground #E8E8F0
+inactive_tab_background #25253A
+inactive_tab_font_style normal
+
+# --- PALETA DE CORES: CYBER NOIR ---
+foreground            #E8E8F0
+background            #1B1B2A
+selection_foreground  #FFFFFF
+selection_background  #A700FF
+url_color             #00E5FF
+cursor                #00FFB3
+cursor_text_color     #1B1B2A
+
+# Black
+color0  #11111B
+color8  #5B5B70
+
+# Red
+color1  #FF4D6D
+color9  #FF6B81
+
+# Green
+color2  #00CC8F
+color10 #00FFB3
+
+# Yellow (Tom mais dourado puxando para o Art Deco)
+color3  #D4B800
+color11 #FFEA00
+
+# Blue
+color4  #4D7CFE
+color12 #7AA2F7
+
+# Magenta
+color5  #A700FF
+color13 #D16DFF
+
+# Cyan
+color6  #00B8D4
+color14 #00E5FF
+
+# White
+color7  #C7C7D1
+color15 #FFFFFF
+
+# --- COMPORTAMENTO ---
+# Desativa o som do terminal (beeps)
+enable_audio_bell no
+window_alert_on_bell no
+
+# Atalhos básicos e leves de navegação
+map ctrl+shift+t new_tab
+map ctrl+shift+w close_tab
+map ctrl+shift+right next_tab
+map ctrl+shift+left previous_tab
+
+# Tema sincronizado com o Neovim (gabinete de temas em ~/.config/nvim/lua/theme)
+# As cores acima são o padrão; theme.conf (gerado pelo nvim) as sobrescreve.
+allow_remote_control socket-only
+listen_on unix:${XDG_RUNTIME_DIR}/kitty-{kitty_pid}
+include theme.conf

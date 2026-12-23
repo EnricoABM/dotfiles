@@ -1,0 +1,70 @@
+
+# Cyberpunk theme
+
+# Wallpaper and effects
+display_on=0
+span_image=false
+lock_timeout=300
+fx_list=(dim blur dimblur pixel dimpixel color)
+dim_level=40
+blur_level=1
+pixel_scale=10,1000
+solid_color=d1cdb7
+wallpaper_cmd="feh --bg-fill"
+quiet=false
+
+# Login box
+loginbox=c4bfa6ee
+loginshadow=00000000
+locktext="■ ACESSO RESTRITO"
+font="JetBrainsMono Nerd Font"
+
+# Default ring and interior
+ringcolor=4e4b42ff
+insidecolor=d1cdb7ee
+separatorcolor=8e8a78ff
+
+# Verification: cyber mint
+ringvercolor=8f6f2aff
+insidevercolor=d1cdb7ee
+
+# Incorrect password: neon pink
+ringwrongcolor=a3473aff
+insidewrongcolor=d1cdb7ee
+
+# Clock and text
+timecolor=4e4b42ff
+time_format="%H:%M"
+greetercolor=4e4b42ff
+layoutcolor=7d796bff
+
+# Keyboard highlights
+keyhlcolor=7d796bff
+bshlcolor=a3473aff
+
+# Status messages
+veriftext=""
+verifcolor=4e4b42ff
+wrongtext=""
+wrongcolor=a3473aff
+modifcolor=7d796bff
+bgcolor=d1cdb7ff
+
+# Clock options supported by the local i3lock parser
+lockargs=(
+--clock
+  --date-str=""
+  --date-font="JetBrainsMono Nerd Font"
+  --date-size=22
+  --date-color="7d796bff"
+
+  --time-font="JetBrainsMono Nerd Font"
+  --time-size=128
+  --time-color="4e4b42ff"
+  --time-pos="x+w/2:y+h/2"
+  --time-align=0
+
+  --indicator
+  --ring-width=4
+  --ignore-empty-password
+)

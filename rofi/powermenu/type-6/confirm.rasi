@@ -1,0 +1,69 @@
+/**
+ * Rofi — Confirmação (tema automaton)
+ * Referência: "Rofi confirmação.png". Janela de 680x320 com moldura 2/6/1.
+ * "Cancelar" vem selecionado (tarja). A ação destrutiva fica em faixa com
+ * texto em alerta; selecionada, inverte para fundo alerta.
+ * Título e subtítulo vêm do script (-p e -mesg).
+ **/
+
+@import "~/.config/rofi/shared/automaton.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    location: center;
+    anchor:   center;
+    width:    680px;
+}
+
+mainbox {
+    padding:     26px 42px 42px 42px;
+    orientation: vertical;
+    children:    [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    expand:   false;
+    children: [ "prompt" ];
+}
+prompt {
+    font:       "Jost 30";
+    text-color: @tinta;
+}
+
+message {
+    expand:  false;
+    padding: 10px 0px 0px 0px;
+}
+textbox {
+    text-color: @tinta;
+    font:       "JetBrainsMono Nerd Font 13";
+}
+
+listview {
+    expand:        false;
+    columns:       2;
+    lines:         1;
+    fixed-columns: true;
+    spacing:       14px;
+    flow:          horizontal;
+    margin:        84px 0px 0px 0px;
+}
+
+element {
+    padding: 17px 20px;
+}
+element-text {
+    font: "JetBrainsMono Nerd Font 13";
+}
+element normal.urgent,
+element alternate.urgent {
+    background-color: @faixa;
+    text-color:       @alerta;
+}
+element selected.urgent {
+    background-color: @alerta;
+    text-color:       @papel-alto;
+}
