@@ -6,12 +6,9 @@ return {
         local alpha = require("alpha")
         local dashboard = require("alpha.themes.dashboard")
 
-        vim.api.nvim_set_hl(0, "AlphaHeader", { fg = "#FF007A", bold = true })
-        vim.api.nvim_set_hl(0, "AlphaButtons", { fg = "#E8E8F0" })
-        vim.api.nvim_set_hl(0, "AlphaShortcut", { fg = "#00FFB3", bold = true })
-        vim.api.nvim_set_hl(0, "AlphaFooter", { fg = "#A700FF", italic = true })
+        -- Cores AlphaHeader/Buttons/Shortcut/Footer vêm de lua/theme/highlights.lua
 
-        dashboard.section.header.val = {
+        local default_header = {
             " ███╗   ██╗██║  ██║██║██╗     ██╗",
             " ████╗  ██║██║  ██║██║████╗ ████║",
             " ██╔██╗ ██║██║  ██╝██║██╔████╝██║",
@@ -37,8 +34,47 @@ return {
             button.opts.hl_shortcut = "AlphaShortcut"
         end
 
-        -- 3. Rodapé
-        dashboard.section.footer.val = "Neovim carregado com sucesso!"
+        -- 3. Rodapé e textos que dependem do tema (lua/theme/ornaments.lua)
+        local ornaments = require("theme.ornaments")
+        local labels = {}
+        for i, button in ipairs(dashboard.section.buttons.val) do
+            labels[i] = button.val
+        end
+        local stats
+
+        local function refresh()
+            dashboard.section.header.val = ornaments.dashboard_header() or default_header
+            for i, button in ipairs(dashboard.section.buttons.val) do
+                button.val = ornaments.button_label(labels[i])
+            end
+            local footer = ornaments.dashboard_footer(stats)
+            if not footer then
+                footer = stats
+                        and ("⚡ " .. stats.loaded .. "/" .. stats.count .. " plugins em " .. (math.floor(stats.startuptime * 100 + 0.5) / 100) .. "ms")
+                    or "Neovim carregado com sucesso!"
+            end
+            dashboard.section.footer.val = footer
+        end
+        refresh()
+
+        vim.api.nvim_create_autocmd("User", {
+            once = true,
+            pattern = "LazyVimStarted",
+            callback = function()
+                stats = require("lazy").stats()
+                refresh()
+                pcall(vim.cmd.AlphaRedraw)
+            end,
+        })
+        vim.api.nvim_create_autocmd("ColorScheme", {
+            group = vim.api.nvim_create_augroup("UserAlphaOrnaments", { clear = true }),
+            callback = function()
+                refresh()
+                if vim.bo.filetype == "alpha" then
+                    pcall(vim.cmd.AlphaRedraw)
+                end
+            end,
+        })
         dashboard.section.footer.opts.hl = "AlphaFooter"
 
         -- 4. Layout

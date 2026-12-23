@@ -1,31 +1,35 @@
 return {
-	{
-		"akinsho/bufferline.nvim",
-		version = "*",
-		dependencies = "nvim-tree/nvim-web-devicons",
-		config = function()
-			require("bufferline").setup({
-				options = {
-					mode = "buffers",
-					diagnostics = "nvim_lsp",
-					separator_style = "thin",
-				},
-			})
-
-			vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Ir para o buffer anterior (aba da esquerda)" })
-			vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Ir para o próximo buffer (aba da direita)" })
-		end,
-	},
-	{
-		"famiu/bufdelete.nvim",
-		config = function()
-			-- Cria um comando que substitui o :q padrão para fechar o buffer sem destruir o layout de janelas
-			vim.api.nvim_create_user_command("Bq", function()
-				require("bufdelete").bufdelete(0, false)
-			end, { desc = "Deleta o buffer atual preservando o layout da janela" })
-
-			-- Reinterpreta a intenção do :q para fechar apenas o buffer ativo
-			vim.keymap.set("n", "<leader>q", "<cmd>Bdelete<CR>", { desc = "Fechar buffer atual sem fechar janela" })
-		end,
-	},
+  {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    event = "VeryLazy",
+    dependencies = "nvim-tree/nvim-web-devicons",
+    keys = {
+      { "<S-h>", "<cmd>BufferLineCyclePrev<CR>", desc = "Buffer anterior" },
+      { "<S-l>", "<cmd>BufferLineCycleNext<CR>", desc = "Próximo buffer" },
+      { "<leader>bp", "<cmd>BufferLineTogglePin<CR>", desc = "Fixar/desafixar buffer" },
+      { "<leader>bo", "<cmd>BufferLineCloseOthers<CR>", desc = "Fechar os outros buffers" },
+      { "<leader>bj", "<cmd>BufferLinePick<CR>", desc = "Escolher buffer" },
+    },
+    opts = {
+      options = {
+        mode = "buffers",
+        diagnostics = "nvim_lsp",
+        separator_style = "thin",
+        close_command = function(n)
+          require("bufdelete").bufdelete(n, false)
+        end,
+        offsets = {
+          { filetype = "neo-tree", text = "Explorador", highlight = "Directory", separator = true },
+        },
+      },
+    },
+  },
+  {
+    "famiu/bufdelete.nvim",
+    cmd = { "Bdelete", "Bwipeout" },
+    keys = {
+      { "<leader>q", "<cmd>Bdelete<CR>", desc = "Fechar buffer atual sem fechar janela" },
+    },
+  },
 }

@@ -1,8 +1,8 @@
 return {
-    "mfussenegger/nvim-jdtls",
-    ft = "java",
-    dependencies = {
-        "mfussenegger/nvim-dap",
-        "hrsh7th/cmp-nvim-lsp",
-    },
+  "mfussenegger/nvim-jdtls",
+  ft = "java",
+  dependencies = {
+    "mfussenegger/nvim-dap",
+    "saghen/blink.cmp",
+  },
 }

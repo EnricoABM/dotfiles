@@ -1,0 +1,33 @@
+-- Paleta "automaton": papel bege, tinta marrom-acinzentada, acentos dessaturados.
+return {
+  thin_borders = true,
+  -- Destaques como nos menus: fundo na cor do texto, texto na cor do fundo
+  invert_highlights = true,
+  modes = {
+    normal = "#4E4B42",
+    insert = "#4E4B42",
+    visual = "#4E4B42",
+    replace = "#4E4B42",
+    command = "#4E4B42",
+    terminal = "#4E4B42",
+  },
+  bg = "#D1CDB7",
+  bg_alt = "#C4BFA6",
+  bg_line = "#C9C4AC",
+  border = "#8E8A78",
+  fg = "#4E4B42",
+  fg_dim = "#7D796B",
+  fg_faint = "#A09B87",
+  sel_bg = "#4E4B42",
+  sel_fg = "#D1CDB7",
+  red = "#A3473A",
+  ochre = "#8F6F2A",
+  olive = "#5E6A38",
+  slate = "#46607A",
+  teal = "#3E6A64",
+  plum = "#6E4C63",
+  terminal = {
+    "#3A3832", "#A3473A", "#5E6A38", "#8F6F2A", "#46607A", "#6E4C63", "#3E6A64", "#B5AF95",
+    "#7D796B", "#B85A4C", "#717E47", "#A68237", "#58738E", "#835C77", "#4F7F78", "#E4E0CD",
+  },
+}

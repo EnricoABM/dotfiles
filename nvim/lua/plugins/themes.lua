@@ -1,27 +1,11 @@
+-- Todos os temas carregam sob demanda: o lazy.nvim instala/carrega o plugin
+-- quando `:colorscheme <nome>` é chamado. A escolha é feita por lua/theme.
 return {
-    {
-        "catppuccin/nvim",
-        lazy = false,
-        name = "catppuccin",
-        priority = 1000,
-        config = function()
-            --	vim.cmd.colorscheme("catppuccin")
-        end,
-    },
-    {
-        "ellisonleao/gruvbox.nvim",
-        priority = 1000,
-        name = "gruvbox",
-        config = function()
-            -- vim.cmd.colorscheme("gruvbox")
-        end,
-    },
-    {
-        "DonJulve/NeoCyberVim",
-        priority = 1000,
-        config = true,
-        config = function()
-            vim.cmd.colorscheme("NeoCyberVim")
-        end,
-    },
+  { "DonJulve/NeoCyberVim", lazy = true },
+  { "catppuccin/nvim", name = "catppuccin", lazy = true },
+  { "ellisonleao/gruvbox.nvim", name = "gruvbox", lazy = true },
+  { "folke/tokyonight.nvim", lazy = true },
+  { "rebelot/kanagawa.nvim", lazy = true },
+  { "EdenEast/nightfox.nvim", lazy = true },
+  { "Mofiqul/dracula.nvim", lazy = true },
 }

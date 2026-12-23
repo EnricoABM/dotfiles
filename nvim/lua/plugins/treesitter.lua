@@ -1,9 +1,10 @@
 return {
   "nvim-treesitter/nvim-treesitter",
+  branch = "main",
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    local parsers = {
+    require("nvim-treesitter").install({
       "bash",
       "css",
       "dockerfile",
@@ -19,31 +20,18 @@ return {
       "tsx",
       "typescript",
       "yaml",
-    }
+    })
 
-    require("nvim-treesitter").install(parsers)
-
+    -- Ativa highlight, indentação e folds para qualquer filetype com parser instalado
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
-      pattern = {
-        "bash",
-        "css",
-        "dockerfile",
-        "html",
-        "java",
-        "javascript",
-        "javascriptreact",
-        "json",
-        "jsonc",
-        "lua",
-        "markdown",
-        "python",
-        "typescript",
-        "typescriptreact",
-        "yaml",
-      },
-      callback = function()
-        pcall(vim.treesitter.start)
+      callback = function(event)
+        if not pcall(vim.treesitter.start, event.buf) then
+          return
+        end
+        vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        vim.wo[0][0].foldmethod = "expr"
+        vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
       end,
     })
   end,

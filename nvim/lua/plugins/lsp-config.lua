@@ -1,10 +1,13 @@
 return {
   "neovim/nvim-lspconfig",
   dependencies = {
-    "williamboman/mason.nvim",
-    "williamboman/mason-lspconfig.nvim",
-    "hrsh7th/cmp-nvim-lsp",
+    "mason-org/mason.nvim",
+    "mason-org/mason-lspconfig.nvim",
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    "saghen/blink.cmp",
   },
+  event = { "BufReadPre", "BufNewFile" },
+  cmd = { "Mason", "MasonInstall", "MasonUpdate" },
   config = function()
     require("mason").setup({
       ui = { border = "single" },
@@ -27,7 +30,16 @@ return {
       automatic_enable = false,
     })
 
-    local capabilities = require("cmp_nvim_lsp").default_capabilities()
+    require("mason-tool-installer").setup({
+      ensure_installed = {
+        "stylua",
+        "prettier",
+        "java-debug-adapter",
+        "java-test",
+      },
+    })
+
+    local capabilities = require("blink.cmp").get_lsp_capabilities()
     local web_filetypes = {
       "css",
       "eruby",
@@ -118,21 +130,15 @@ return {
       },
     })
 
-    local format_group = vim.api.nvim_create_augroup("UserLspFormatting", { clear = true })
-    local function format_buffer(bufnr)
-      local has_null_ls = #vim.lsp.get_clients({ bufnr = bufnr, name = "null-ls" }) > 0
-
-      vim.lsp.buf.format({
-        bufnr = bufnr,
-        timeout_ms = 3000,
-        filter = function(client)
-          if has_null_ls then
-            return client.name == "null-ls"
-          end
-          return client.name ~= "ruff"
-        end,
-      })
-    end
+    -- Alterna entre virtual_text (cortado) e o erro completo embaixo da linha do cursor
+    vim.keymap.set("n", "<leader>ud", function()
+      local on = vim.diagnostic.config().virtual_lines
+      if on then
+        vim.diagnostic.config({ virtual_lines = false, virtual_text = { spacing = 2, source = "if_many" } })
+      else
+        vim.diagnostic.config({ virtual_lines = { current_line = true }, virtual_text = false })
+      end
+    end, { desc = "Alternar erro completo na linha" })
 
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("UserLspConfig", { clear = true }),
@@ -150,9 +156,19 @@ return {
         map("n", "<leader>cr", vim.lsp.buf.rename, "Renomear símbolo")
         map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Ação de código")
         map("n", "<leader>cd", vim.diagnostic.open_float, "Diagnóstico da linha")
-        map({ "n", "v" }, "<leader>cf", function()
-          format_buffer(event.buf)
-        end, "Formatar arquivo")
+        map("n", "gl", vim.diagnostic.open_float, "Mostrar erro da linha")
+        map("n", "<leader>cy", function()
+          local diags = vim.diagnostic.get(0, { lnum = vim.api.nvim_win_get_cursor(0)[1] - 1 })
+          if #diags == 0 then
+            vim.notify("Nenhum diagnóstico nesta linha", vim.log.levels.INFO)
+            return
+          end
+          local msgs = vim.tbl_map(function(d)
+            return d.source and (d.source .. ": " .. d.message) or d.message
+          end, diags)
+          vim.fn.setreg("+", table.concat(msgs, "\n"))
+          vim.notify("Erro copiado para o clipboard", vim.log.levels.INFO)
+        end, "Copiar erro da linha")
         map("n", "[d", function()
           vim.diagnostic.jump({ count = -1, float = true })
         end, "Diagnóstico anterior")
@@ -162,16 +178,6 @@ return {
         map("n", "<leader>ci", function()
           vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }), { bufnr = event.buf })
         end, "Alternar dicas de tipo")
-
-        vim.api.nvim_clear_autocmds({ group = format_group, buffer = event.buf })
-        vim.api.nvim_create_autocmd("BufWritePre", {
-          group = format_group,
-          buffer = event.buf,
-          callback = function()
-            format_buffer(event.buf)
-          end,
-          desc = "Formatar antes de salvar",
-        })
       end,
     })
   end,

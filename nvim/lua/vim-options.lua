@@ -29,6 +29,9 @@ opt.completeopt = { "menu", "menuone", "noselect" }
 opt.updatetime = 250
 opt.timeoutlen = 300
 
+opt.foldlevel = 99
+opt.foldlevelstart = 99
+
 opt.undofile = true
 opt.swapfile = false
 opt.backup = false
@@ -47,6 +50,12 @@ vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Focar janela à direita" })
 vim.keymap.set("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Criar split vertical" })
 vim.keymap.set("n", "<leader>sh", "<cmd>split<CR>", { desc = "Criar split horizontal" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Limpar busca" })
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Sair do modo terminal" })
+
+-- Cmdline e mensagens nativos (experimental no nvim 0.12); substitui o fine-cmdline
+pcall(function()
+  require("vim._core.ui2").enable({})
+end)
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Destacar texto copiado",

@@ -1,5 +1,16 @@
 return {
 	"mfussenegger/nvim-dap",
+	keys = {
+		{ "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Alternar breakpoint" },
+		{ "<leader>dB", function() require("dap").set_breakpoint(vim.fn.input("Condição: ")) end, desc = "Breakpoint condicional" },
+		{ "<leader>dc", function() require("dap").continue() end, desc = "Iniciar ou continuar debug" },
+		{ "<leader>di", function() require("dap").step_into() end, desc = "Entrar na função" },
+		{ "<leader>do", function() require("dap").step_over() end, desc = "Executar próxima linha" },
+		{ "<leader>dO", function() require("dap").step_out() end, desc = "Sair da função" },
+		{ "<leader>dr", function() require("dap").repl.open() end, desc = "Abrir REPL de debug" },
+		{ "<leader>du", function() require("dapui").toggle() end, desc = "Alternar interface de debug" },
+		{ "<leader>dx", function() require("dap").terminate() end, desc = "Encerrar debug" },
+	},
 	dependencies = {
     {
       "rcarriga/nvim-dap-ui",
@@ -39,13 +50,5 @@ return {
       dapui.close()
     end
 
-		vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Alternar breakpoint" })
-		vim.keymap.set("n", "<leader>dc", dap.continue, { desc = "Iniciar ou continuar debug" })
-		vim.keymap.set("n", "<leader>di", dap.step_into, { desc = "Entrar na função" })
-		vim.keymap.set("n", "<leader>do", dap.step_over, { desc = "Executar próxima linha" })
-		vim.keymap.set("n", "<leader>dO", dap.step_out, { desc = "Sair da função" })
-		vim.keymap.set("n", "<leader>dr", dap.repl.open, { desc = "Abrir REPL de debug" })
-		vim.keymap.set("n", "<leader>du", dapui.toggle, { desc = "Alternar interface de debug" })
-		vim.keymap.set("n", "<leader>dx", dap.terminate, { desc = "Encerrar debug" })
 	end,
 }

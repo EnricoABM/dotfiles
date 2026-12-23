@@ -35,7 +35,7 @@ for _, jar in ipairs(vim.fn.glob(mason_dir .. "/packages/java-test/extension/ser
   end
 end
 
-local capabilities = require("cmp_nvim_lsp").default_capabilities()
+local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 local config = {
   cmd = {
